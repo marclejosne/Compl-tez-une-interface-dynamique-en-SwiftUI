@@ -15,13 +15,17 @@ struct DishDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                // Photo du plat avec le badge du niveau d'épice en haut à droite
-                Image(dish.imageName)
-                    .resizable()
-                    .scaledToFill()
+                // Photo du plat avec le badge du niveau d'épice en haut à droite.
+                // Le cadre fixe la taille et l'image est posée en overlay : ainsi une photo
+                // au format paysage (recadrée par scaledToFill) ne peut pas élargir l'écran.
+                Color.clear
                     .frame(maxWidth: .infinity)
                     .frame(height: 467)
-                    .clipped()
+                    .overlay {
+                        Image(dish.imageName)
+                            .resizable()
+                            .scaledToFill()
+                    }
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(alignment: .topTrailing) {
                         SpiceLevelView(spiceLevel: dish.spiceLevel, iconSize: 16)
